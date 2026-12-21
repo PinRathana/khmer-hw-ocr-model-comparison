@@ -1,0 +1,9 @@
+model,subset,CER,WER,n
+zero-shot Kiri (ctc),overall,0.6395,1.0366,217
+zero-shot Kiri (ctc),khmer only,0.6409,1.0352,215
+zero-shot Kiri (ctc),clear,0.6525,1.0328,186
+zero-shot Kiri (ctc),partly unclear,0.5635,1.0645,31
+fine-tuned Kiri (decoder),overall,0.1746,0.7206,217
+fine-tuned Kiri (decoder),khmer only,0.1759,0.7266,215
+fine-tuned Kiri (decoder),clear,0.1896,0.7287,186
+fine-tuned Kiri (decoder),partly unclear,0.0869,0.6613,31

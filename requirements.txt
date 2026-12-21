@@ -1,0 +1,20 @@
+# Shared
+torch
+numpy
+pandas
+opencv-python
+pillow
+matplotlib
+tqdm
+gradio
+
+# TrOCR
+transformers
+accelerate
+tensorboard
+seaborn
+
+# Kiri-OCR (install with --no-deps on Colab, see models/kiri/README.md)
+kiri-ocr==0.2.15
+safetensors
+huggingface_hub

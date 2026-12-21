@@ -1,0 +1,23 @@
+# checkpoints and large weights (link them from the model README instead)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# dataset (private, never commit)
+data/*
+!data/README.md
+*.zip
+
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

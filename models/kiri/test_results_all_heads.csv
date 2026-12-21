@@ -1,0 +1,17 @@
+model,subset,CER,WER,n
+zero-shot CTC,overall,0.6395,1.0366,217
+zero-shot CTC,khmer only,0.6409,1.0352,215
+zero-shot CTC,clear,0.6525,1.0328,186
+zero-shot CTC,partly unclear,0.5635,1.0645,31
+zero-shot decoder,overall,0.6579,1.1561,217
+zero-shot decoder,khmer only,0.6597,1.1582,215
+zero-shot decoder,clear,0.6713,1.1575,186
+zero-shot decoder,partly unclear,0.5788,1.1452,31
+fine-tuned CTC,overall,0.1896,0.8266,217
+fine-tuned CTC,khmer only,0.1907,0.8301,215
+fine-tuned CTC,clear,0.2009,0.8425,186
+fine-tuned CTC,partly unclear,0.1232,0.7097,31
+fine-tuned decoder,overall,0.1746,0.7206,217
+fine-tuned decoder,khmer only,0.1759,0.7266,215
+fine-tuned decoder,clear,0.1896,0.7287,186
+fine-tuned decoder,partly unclear,0.0869,0.6613,31

@@ -1,0 +1,10 @@
+{
+  "best_epoch": 95,
+  "best_val_cer": 0.1295,
+  "decode": "decoder",
+  "heads": 8,
+  "zero_shot_val": {
+    "ctc": {"CER": 0.5964, "WER": 1.0357, "n": 194},
+    "decoder": {"CER": 0.6100, "WER": 1.1369, "n": 194}
+  }
+}
