@@ -1,0 +1,12 @@
+{
+  "best_epoch": 93,
+  "best_val_cer": 0.166,
+  "decode": "ctc",
+  "epochs": 100,
+  "batch_size": 32,
+  "zero_shot_val_netra": {
+    "CER": 0.5175,
+    "WER": 1.6389,
+    "n": 194
+  }
+}

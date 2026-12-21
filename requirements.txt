@@ -18,3 +18,7 @@ seaborn
 kiri-ocr==0.2.15
 safetensors
 huggingface_hub
+
+# TRBA (trained from scratch: only the shared packages; RTX 50-series GPUs need the CUDA 12.8 torch build)
+# Netra-OCR, zero-shot baseline in the TRBA notebook
+netra-ocr[gpu]

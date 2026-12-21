@@ -10,9 +10,11 @@ Computer Vision course final project.
 |-------|-------:|--------------:|---------------:|--------------:|---------------:|---------|
 | TrOCR (`kcsheang/khmerclipper-trocr-khmer`) | 334.1M | 18.71% | **12.65%** | 83.24% | **64.55%** | [models/trocr](models/trocr/README.md) |
 | Kiri-OCR (`mrrtmob/kiri-ocr`) | 22.5M | 63.95% | 17.46% | 103.66% | 72.06% | [models/kiri](models/kiri/README.md) |
-| _Model 3_ | | | | | | _coming_ |
+| TRBA + CTC (trained from scratch) | 29.1M | 50.94%* | 18.87% | 156.07%* | 86.51% | [models/trba](models/trba/README.md) |
 | _Model 4_ | | | | | | _coming_ |
 | _Model 5_ | | | | | | _coming_ |
+
+\* TRBA has no pretrained model, so its zero-shot column is the zero-shot Netra-OCR baseline (a printed-Khmer OCR model), not TRBA itself.
 
 CER and WER are corpus-level, after NFC normalisation, zero-width removal and whitespace normalisation of both sides. See [evaluation/](evaluation/README.md).
 
@@ -24,10 +26,12 @@ khmer-hw-ocr-model-comparison/
 ├── requirements.txt          # Python packages for all models
 ├── notebooks/                # one training/evaluation notebook per model
 │   ├── khmer-trocr-finetune.ipynb
-│   └── kiri_finetune.ipynb
+│   ├── kiri_finetune.ipynb
+│   └── khmer-trba-ctc-attention.ipynb
 ├── models/                   # one folder per model: README, results, predictions, plots
 │   ├── trocr/
-│   └── kiri/
+│   ├── kiri/
+│   └── trba/
 ├── data/                     # dataset description only (the data itself is private)
 ├── evaluation/               # shared CER/WER code and the comparison table
 ├── demo/                     # demo app and sample line images
@@ -43,6 +47,7 @@ khmer-hw-ocr-model-comparison/
 | Demo | [demo/](demo/README.md) |
 | TrOCR weights | _add Hugging Face / Drive link_ |
 | Kiri-OCR weights | _add Hugging Face / Drive link_ |
+| TRBA weights | _add Hugging Face / Drive link_ |
 | Dataset | `khmer_hw_ocr_v1.0_gold` (private, see [data/](data/README.md)) |
 
 ## Quick start
@@ -57,7 +62,7 @@ khmer-hw-ocr-model-comparison/
 |--------|-------|
 | _name_ | TrOCR |
 | _name_ | Kiri-OCR |
-| _name_ | _model 3_ |
+| _name_ | TRBA |
 | _name_ | _model 4_ |
 | _name_ | _model 5_ |
 

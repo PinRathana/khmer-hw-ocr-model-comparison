@@ -1,0 +1,6 @@
+subset,run1_attention_only_CER,run2_ctc_attention_CER
+overall,0.7944,0.1887
+khmer only,0.7943,0.1890
+mixed,0.8000,0.1571
+clear,0.7935,0.1935
+partly unclear,0.7994,0.1605

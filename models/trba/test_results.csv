@@ -1,0 +1,11 @@
+model,subset,CER,WER,n
+zero-shot Netra-OCR (baseline),overall,0.5094,1.5607,217
+zero-shot Netra-OCR (baseline),khmer only,0.5082,1.5488,215
+zero-shot Netra-OCR (baseline),mixed,0.6286,2.4286,2
+zero-shot Netra-OCR (baseline),clear,0.5215,1.5142,186
+zero-shot Netra-OCR (baseline),partly unclear,0.4384,1.9032,31
+TRBA + CTC (ctc),overall,0.1887,0.8651,217
+TRBA + CTC (ctc),khmer only,0.1890,0.8633,215
+TRBA + CTC (ctc),mixed,0.1571,1.0000,2
+TRBA + CTC (ctc),clear,0.1935,0.8665,186
+TRBA + CTC (ctc),partly unclear,0.1605,0.8548,31
