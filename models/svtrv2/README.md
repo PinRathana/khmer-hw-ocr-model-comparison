@@ -21,7 +21,7 @@ The pretrained model already reads Khmer. It is evaluated first as-is (zero-shot
 > **Released checkpoint: epoch 50.** During training the best val CER was reached at epoch 67 (val 5.79%, test 6.26%), and
 > the notebook's results below come from that checkpoint. Google Drive was full when it was saved, so the epoch-67 file never
 > reached Drive and was lost when the Colab runtime ended. The checkpoint that was kept, and that `predictions.csv` and the
-> demo use, is the previous best, **epoch 50 (val CER 5.82%, test CER 6.46%)**. Both checkpoints were chosen on val only.
+> demo use, is the previous best, **epoch 50 (val CER 5.82%, test CER 6.46%, test WER 53.95%)**. Both checkpoints were chosen on val only.
 
 ## Project structure
 
@@ -87,11 +87,11 @@ Margin padding, width stretch, small rotation and slant, stroke thickness change
 
 ### Summary (test, 217 lines)
 
-| Model | Val CER | Test CER |
-|-------|--------:|---------:|
-| Zero-shot baseline | 9.36% | 10.64% |
-| Fine-tuned, epoch 67 (notebook run, checkpoint lost) | 5.79% | 6.26% |
-| **Fine-tuned, epoch 50 (released, `predictions.csv`)** | **5.82%** | **6.46%** |
+| Model | Val CER | Test CER | Test WER |
+|-------|--------:|---------:|---------:|
+| Zero-shot baseline | 9.36% | 10.64% | 72.45% |
+| Fine-tuned, epoch 67 (notebook run, checkpoint lost) | 5.79% | 6.26% | 53.18% |
+| **Fine-tuned, epoch 50 (released, `predictions.csv`)** | **5.82%** | **6.46%** | **53.95%** |
 
 The released epoch-50 checkpoint lowers test CER by 4.18 points (a 39.3% relative reduction) from the baseline.
 
