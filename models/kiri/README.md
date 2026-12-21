@@ -81,8 +81,8 @@ Margin padding, width stretch, small rotation and slant, stroke thickness change
 |-------|------|----:|----:|
 | Zero-shot | CTC | 59.64% | 103.57% |
 | Zero-shot | Decoder | 61.00% | 113.69% |
-| Fine-tuned (best epoch 95) | CTC | 13.77% | |
-| **Fine-tuned (best epoch 95)** | **Decoder** | **12.95%** | |
+| Fine-tuned (best epoch 95) | CTC | 13.77% | 65.87% |
+| **Fine-tuned (best epoch 95)** | **Decoder** | **12.95%** | **57.54%** |
 
 The head used on test was picked on val: decoder for the fine-tuned model, CTC for zero-shot.
 
