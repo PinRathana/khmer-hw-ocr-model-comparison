@@ -18,18 +18,20 @@ Fine-tuning a Khmer SVTRv2-CTC model for line-level handwritten text recognition
 
 The pretrained model already reads Khmer. It is evaluated first as-is (zero-shot), which is the baseline, then fine-tuned on handwriting.
 
-> **Released checkpoint: epoch 50.** During training the best val CER was reached at epoch 67 (val 5.79%, test 6.26%), and
-> the notebook's results below come from that checkpoint. Google Drive was full when it was saved, so the epoch-67 file never
-> reached Drive and was lost when the Colab runtime ended. The checkpoint that was kept, and that `predictions.csv` and the
-> demo use, is the previous best, **epoch 50 (val CER 5.82%, test CER 6.46%, test WER 53.95%)**. Both checkpoints were chosen on val only.
+> **About this run.** All numbers, files and weights here come from one complete run of the notebook (best epoch 24).
+> An earlier run with the same settings reached test CER 6.26% (best epoch 67), but its checkpoint was lost because
+> Google Drive was full, so it was re-run from the start. Seeds are fixed, but GPU training is not bit-exact, so the two
+> runs differ slightly. In both, the checkpoint was chosen on val only and the test set was scored once.
 
 ## Project structure
 
 ```
 notebooks/
-└── khmer-svtrv2-ctc-finetune.ipynb    # full pipeline: data, training, evaluation, demo
+└── khmer-svtrv2-ctc-finetune.ipynb    # full pipeline with outputs: data, training, evaluation, demo
 models/svtrv2/
-└── README.md                          # this file
+├── README.md                          # this file
+├── predictions.csv                    # best model's test predictions (line_id, predicted_text)
+└── test_predictions_all.csv           # test lines with labels, metadata, zero-shot and fine-tuned predictions
 ```
 
 ## Dataset
@@ -85,25 +87,25 @@ Margin padding, width stretch, small rotation and slant, stroke thickness change
 
 ## Results
 
-### Summary (test, 217 lines)
+### Summary
 
 | Model | Val CER | Test CER | Test WER |
 |-------|--------:|---------:|---------:|
 | Zero-shot baseline | 9.36% | 10.64% | 72.45% |
-| Fine-tuned, epoch 67 (notebook run, checkpoint lost) | 5.79% | 6.26% | 53.18% |
-| **Fine-tuned, epoch 50 (released, `predictions.csv`)** | **5.82%** | **6.46%** | **53.95%** |
+| **Fine-tuned (best epoch 24)** | **5.74%** | **6.69%** | **55.68%** |
 
-The released epoch-50 checkpoint lowers test CER by 4.18 points (a 39.3% relative reduction) from the baseline.
+Fine-tuning lowers test CER by 3.95 points (a 37.1% relative reduction) and test WER by 16.77 points.
 
 ### Validation
 
 | Model | CER | WER |
 |-------|----:|----:|
-| Zero-shot | 9.36% | – |
-| Fine-tuned (epoch 50, released) | 5.82% | 42.26% |
-| Fine-tuned (best epoch 67, lost) | 5.79% | 44.44% |
+| Zero-shot | 9.36% | 65.28% |
+| Fine-tuned (best epoch 24) | 5.74% | 46.83% |
 
-### Test (217 lines): detailed breakdown from the notebook run (epoch 67 checkpoint)
+Val CER improves fast in the first 10 epochs (8.09% after epoch 1, 6.05% after epoch 9), reaches its best at epoch 24, and stays around 6% to epoch 100 while the training loss keeps falling.
+
+### Test (217 lines, scored once)
 
 | Model | Subset | CER | WER |
 |-------|--------|----:|----:|
@@ -112,31 +114,33 @@ The released epoch-50 checkpoint lowers test CER by 4.18 points (a 39.3% relativ
 | Zero-shot | Mixed (2 lines) | 8.57% | 71.43% |
 | Zero-shot | Clear | 10.92% | 72.21% |
 | Zero-shot | Partly unclear | 8.98% | 74.19% |
-| **Fine-tuned** | **Overall** | **6.26%** | **53.18%** |
-| **Fine-tuned** | **Khmer only** | **6.26%** | **52.93%** |
-| **Fine-tuned** | **Mixed (2 lines)** | **5.71%** | **71.43%** |
-| **Fine-tuned** | **Clear** | **6.33%** | **52.95%** |
-| **Fine-tuned** | **Partly unclear** | **5.83%** | **54.84%** |
+| **Fine-tuned** | **Overall** | **6.69%** | **55.68%** |
+| **Fine-tuned** | **Khmer only** | **6.71%** | **56.05%** |
+| **Fine-tuned** | **Mixed (2 lines)** | **4.29%** | **28.57%** |
+| **Fine-tuned** | **Clear** | **7.06%** | **56.67%** |
+| **Fine-tuned** | **Partly unclear** | **4.49%** | **48.39%** |
 
-With the epoch-67 checkpoint, fine-tuning lowered overall test CER by 4.38 points (a 41.2% relative reduction). The test set has no Latin lines, so Latin CER cannot be measured.
+The test set has no Latin lines, so Latin CER cannot be measured.
 
-### Error types (test, epoch 67 checkpoint)
+### Error types (test)
 
 | Model | Substitutions | Deletions | Insertions | Space-only edits | CER | CER ignoring spaces |
 |-------|--------------:|----------:|-----------:|-----------------:|----:|--------------------:|
 | Zero-shot | 413 | 256 | 96 | 123 | 10.64% | 9.06% |
-| Fine-tuned | 239 | 138 | 73 | 80 | 6.26% | 5.24% |
+| Fine-tuned | 257 | 133 | 91 | 81 | 6.69% | 5.67% |
 
 | Property | Value |
 |----------|-------|
 | Parameters | 21.4M |
-| Inference speed | about 13.8 ms per line model only, 16.7 ms end to end (batch size 1, T4 GPU) |
-| CER on 200 train lines | 0.24% (val 5.79%, test 6.26%) |
+| Inference speed | about 18.4 ms per line model only, 22.7 ms end to end (batch size 1, T4 GPU) |
+| Training time | about 30 s per epoch, about 53 minutes for 100 epochs (T4) |
+| CER on 200 train lines | 0.48% (val 5.74%, test 6.69%) |
 
 ### Notes
 
-- Spaces are often optional in Khmer. Much of the WER comes from spacing: ignoring spaces, test CER drops from 6.26% to 5.24%.
-- The model fits the training lines far better than new writers (0.24% vs 6.26% CER). Val CER improves little after about epoch 10.
+- Spaces are often optional in Khmer. Much of the WER comes from spacing: ignoring spaces, test CER drops from 6.69% to 5.67%.
+- The model fits the training lines far better than new writers (0.48% vs 6.69% CER), so more data would likely help more than more epochs.
+- Fine-tuning cuts substitutions by 38% and deletions by 48%; insertions change little.
 - The worst lines are short lines, partly unclear lines and proper names.
 - Mixed-script results rest on 2 test lines and should not be over-read.
 
@@ -192,7 +196,7 @@ The last cell launches a Gradio app. Upload one handwritten line and optionally 
 
 ## Model weights
 
-`best_model.pt` (epoch 50, val CER 5.82%, test CER 6.46%): [Download from Google Drive](https://drive.google.com/file/d/1UaoCzMDFep8kraIkququfGlV8vmwwzyZ/view?usp=sharing)
+`best_model.pt` (best epoch 24, val CER 5.74%, test CER 6.69%): **[add the new Google Drive link here]**
 
 ## License
 
