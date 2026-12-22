@@ -196,7 +196,7 @@ The last cell launches a Gradio app. Upload one handwritten line and optionally 
 
 ## Model weights
 
-`best_model.pt` (best epoch 24, val CER 5.74%, test CER 6.69%): **[add the new Google Drive link here]**
+`best_model.pt` (best epoch 24, val CER 5.74%, test CER 6.69%): [Download from Google Drive](https://drive.google.com/file/d/1KKWS5Ug8wTpE6lFQOwgBYeHrQzGARv7i/view?usp=sharing)
 
 ## License
 
