@@ -1,0 +1,3 @@
+model,substitutions,deletions,insertions,space-only edits,CER,CER ignoring spaces
+SVTRv2-CTC (zero-shot),413,256,96,123,0.10635339913805088,0.09055289508053983
+SVTRv2-CTC (fine-tuned),257,133,91,81,0.06687056860836925,0.056740676244376724

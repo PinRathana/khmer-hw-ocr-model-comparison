@@ -1,0 +1,22 @@
+{
+  "model": "SVTRv2-CTC (fine-tuned)",
+  "spec": "rec-svtrv2-v4",
+  "pretrained": "Sokheng/anaksor-ocr",
+  "params": 21445037,
+  "ctc_classes": 215,
+  "use_margin": false,
+  "img_h": 48,
+  "max_ratio": 20,
+  "epochs": 100,
+  "batch_size": 16,
+  "pix_budget": 2359296,
+  "lr_encoder": 5e-05,
+  "lr_head": 0.0002,
+  "warmup_frac": 0.05,
+  "weight_decay": 0.05,
+  "grad_clip": 5.0,
+  "freeze_bn": true,
+  "aug_prob": 0.8,
+  "seed": 42,
+  "oom_skipped": 0
+}
