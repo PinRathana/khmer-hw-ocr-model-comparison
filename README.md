@@ -1,4 +1,4 @@
-# Khmer Handwritten OCR: Model Comparison
+<img width="1137" height="60" alt="image" src="https://github.com/user-attachments/assets/f6fc7eab-5a15-4aec-8123-d3366c8b75ce" /># Khmer Handwritten OCR: Model Comparison
 
 Line-level Khmer handwritten text recognition. We fine-tune several OCR models on the same writer-split dataset and compare them with the same metrics (CER and WER), on the same 217-line test set.
 
@@ -9,7 +9,7 @@ Computer Vision course final project.
 | Model | Params | Zero-shot CER | Fine-tuned CER | Zero-shot WER | Fine-tuned WER | Details |
 |-------|-------:|--------------:|---------------:|--------------:|---------------:|---------|
 | TrOCR (`kcsheang/khmerclipper-trocr-khmer`) | 334.1M | 18.71% | **12.65%** | 83.24% | **64.55%** | [models/trocr](models/trocr/README.md) |
-| Kiri-OCR (`mrrtmob/kiri-ocr`) | 22.5M | 63.95% | 17.46% | 103.66% | 72.06% | [models/kiri](models/kiri/README.md) |
+| Kiri-OCR (`mrrtmob/kiri-ocr`) | 22.5M | 63.95% | 16.40% | 103.66% | 71.68% | [models/kiri](models/kiri/README.md) |
 | TRBA + CTC (trained from scratch) | 29.1M | 50.94%* | 18.87% | 156.07%* | 86.51% | [models/trba](models/trba/README.md) |
 | _Model 4_ | | | | | | _coming_ |
 | _Model 5_ | | | | | | _coming_ |
