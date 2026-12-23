@@ -1,4 +1,4 @@
-<img width="1137" height="60" alt="image" src="https://github.com/user-attachments/assets/f6fc7eab-5a15-4aec-8123-d3366c8b75ce" /># Khmer Handwritten OCR: Model Comparison
+# Khmer Handwritten OCR: Model Comparison
 
 Line-level Khmer handwritten text recognition. We fine-tune several OCR models on the same writer-split dataset and compare them with the same metrics (CER and WER), on the same 217-line test set.
 
